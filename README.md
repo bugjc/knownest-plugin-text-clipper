@@ -1,17 +1,28 @@
-# Knownest 插件：剪藏（text-clipper）
+# 剪藏
 
-> 网页剪藏 + 文本剪藏：抓取网页正文或收藏任意文本为知识库文档，自动重索引立即可查。
+网页剪藏 + 文本剪藏：抓取网页正文或收藏任意文本为知识库文档，自动重索引立即可查
 
-Knownest 官方插件的**社区分发仓**（消费型样板）——本仓内容为主仓 plugins/text-clipper/ 的同步快照，tag 与市场版本一致（当前 v0.14.0）。
+- 插件 ID：`text-clipper`
+- 版本：v0.19.0
+- 权限声明：file:read、file:write、db:read、db:write、agent:tools、net:http、net:web
 
-## 安装（插件市场 · 社区通道）
+## 能力
 
-- Knownest → 插件市场 → **社区**：搜索「剪藏」一键安装（GitHub topic `knownest-plugin` 自动收录）；
-- 或在插件市场「更多安装方式」粘贴仓库地址：`https://github.com/bugjc/knownest-plugin-text-clipper.git`。
+- **网页剪藏**：剪藏页右上角「+ 网页剪藏」弹窗输入 URL（翻译与保存目录默认折叠，开启翻译时按需呈现「出网知情确认」）→ 抓取正文保存为 Markdown（本地存储，无需 AI 服务），落点在仓库内时自动重索引并打开文档
+- **文本剪藏**：Agent 工具 `clip_text` 把任意文本剪藏为仓库 `clippings/` 草稿文档，自动重索引立即可查、可出题、可进图谱
+- **剪藏回顾**：Agent 工具 `list_clippings` 列出已采集内容
+- **剪藏历史管理**：标准无重卡列表（支持页头搜索 + 全部/网页剪藏/文本剪藏分类筛选 Tabs + 来源域名直达 + 空状态列静音）；「重新采集」为后台作业——即点即走可离开，状态列跟进（采集中→已更新/重采失败），页面自动刷新；「删除」带二次确认移入回收站可恢复
 
-## 仓库即样板
+## 安装
 
-本仓即一份完整可运行的插件源：plugin.json（清单 + 权限 + i18n 词典）、index.js 入口、lib/ 实现（部分插件另带 golden-cases.json 黄金用例）。**Fork 本仓、改清单 id 与实现，即可发布你自己的 Knownest 插件。**
+Knownest 插件页「社区市场」扫描安装（topic: knownest-plugin），或在「更多安装方式」中粘贴本仓库地址。
 
-- 插件开发正典：https://github.com/bugjc/knownest/blob/main/docs/PLUGIN-AUTHORING.md
-- License：https://github.com/bugjc/knownest/blob/main/LICENSE
+## 更新日志
+
+- v0.19.0：按标准布局重构剪藏页——页头真图标/动态摘要/搜索/+网页剪藏弹窗（折叠翻译与保存选项、条件显露出网知情）+ 分类 Tabs 计数筛选 + 轻量无框列表与可读域名外链 + 语义色标 + 删除轻确认
+- v0.16.0：重新采集异步化 UX——即点即走（后台作业）、状态列（采集中/重采失败）、页面 20s 自动刷新、完成后不再自动打开文档
+- v0.15.0：剪藏历史表操作列（重新采集=按来源重抓替换旧版本 / 删除=回收站），剪藏日期列优先 frontmatter clipped-at
+- v0.14.0：行点击打开产物、来源链接化、frontmatter title 入库、同源去重接台账
+- v0.2.0：合并网页剪藏入口（workspace.action 贡献 + 表单面板 + URL 抓取），落仓库内自动重索引
+- v0.1.0：文本剪藏（clip_text / list_clippings）
+
